@@ -21,7 +21,8 @@
 title: Ocean Berlinghieri
 email: berlinghieri10@gmail.com
 description: >- # this means to ignore newlines until "baseurl:"
-  Thoughts on data engineering, videogames, music, and literature.
+  Reflexiones sobre ingeniería de datos, videojuegos, música y literatura.
+lang: es
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://oceanberlinghieri.github.io" # the base hostname & protocol for your site, e.g. http://example.com
 github_username:  OceanBerlinghieri

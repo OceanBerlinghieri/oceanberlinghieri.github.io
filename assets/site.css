@@ -175,29 +175,29 @@ main.reading-layout {
 }
 /* Home. */
 .hero {
-  text-align: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(24px, 4.5vw, 64px);
+  text-align: left;
   border-bottom: 1px solid var(--border);
-  padding-bottom: 42px;
-}
-.hero-art {
-  height: clamp(204px, 26vw, 320px);
-  position: relative;
-  overflow: hidden;
-  background: #292929;
-  border-radius: var(--card-radius);
-}
-.hero-art img {
-  position: absolute;
-  width: 126%;
-  max-width: none;
-  height: auto;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  padding-block: 24px 48px;
 }
 .hero-copy {
-  max-width: 760px;
-  margin: 28px auto 0;
+  grid-area: 1 / 1;
+  max-width: 640px;
+}
+.hero-art {
+  grid-area: 1 / 2;
+  min-height: 276px;
+  display: grid;
+  place-items: center;
+}
+.hero-art img {
+  display: block;
+  width: clamp(164px, 22vw, 260px);
+  max-width: 100%;
+  height: auto;
 }
 .portfolio-site .hero .eyebrow,
 .portfolio-site .page-intro .eyebrow {
@@ -209,19 +209,22 @@ main.reading-layout {
   margin-bottom: 12px;
 }
 .portfolio-site .hero h1 {
-  font-size: clamp(2rem, 4vw, 3.35rem);
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  max-width: 550px;
+  line-height: 1.04;
+  letter-spacing: -0.05em;
 }
 .portfolio-site .hero .intro {
-  margin: 14px auto 0;
-  max-width: 620px;
+  margin: 22px 0 0;
+  max-width: 610px;
   font-size: 1.1rem;
 }
 .actions {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 12px;
   flex-wrap: wrap;
-  margin-top: 22px;
+  margin-top: 24px;
 }
 .button-primary,
 .button-secondary {
@@ -545,19 +548,31 @@ main.reading-layout {
     height: 36px;
   }
   .hero {
-    padding-bottom: 30px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding-block: 0 32px;
+    text-align: center;
   }
   .hero-art {
-    height: clamp(145px, 44vw, 220px);
+    grid-area: 1 / 1;
+    min-height: 132px;
   }
   .hero-art img {
-    width: 174%;
+    width: 128px;
   }
   .hero-copy {
-    margin-top: 25px;
+    grid-area: 2 / 1;
+    margin-inline: auto;
   }
   .portfolio-site .hero h1 {
-    font-size: clamp(1.9rem, 8vw, 2.4rem);
+    font-size: clamp(2.1rem, 9vw, 3rem);
+    margin-inline: auto;
+  }
+  .portfolio-site .hero .intro {
+    margin: 15px auto 0;
+  }
+  .actions {
+    justify-content: center;
   }
   .portfolio-site .hero .intro,
   .portfolio-site .page-intro h1 + p {

@@ -4,22 +4,20 @@ section: inicio
 permalink: /
 ---
 <section class='hero' aria-label='Presentación'>
-  <div class='hero-art'>
-    <img
-      src='{{ '/images/logo.png' | relative_url }}'
-      alt='Logotipo Berlinghieri'
-    />
-  </div>
   <div class='hero-copy'>
-    <p class='eyebrow'>Portfolio · Data Engineering</p>
+    <p class='eyebrow'>Data Engineer</p>
     <h1>Ocean Berlinghieri.</h1>
     <p class='intro'>
-      I build and study software systems. Distributed systems, data infrastructure, and the architecture behind them.
+      Diseño y estudio sistemas de software. Sistemas distribuidos, infraestructuras de datos y la arquitectura que hay
+      detrás.
     </p>
     <div class='actions'>
       <a class='button-primary' href='{{ '/blog/' | relative_url }}'>Ver artículos →</a>
       <a class='button-secondary' href='https://github.com/OceanBerlinghieri'>GitHub →</a>
     </div>
+  </div>
+  <div class='hero-art'>
+    <img src='{{ '/images/rounded-logo.png' | relative_url }}' alt='Logotipo Berlinghieri' width='500' height='500' />
   </div>
 </section>
 <section class='portfolio-section' id='projects'>
@@ -58,7 +56,7 @@ permalink: /
       </div>
       <div class='card-body'>
         <h3>AtomOS</h3>
-        <p>Proyecto personal, perpetually unfinished.</p>
+        <p>Proyecto personal, perpetuamente inacabado.</p>
         <span class='post-link'>Ver repositorio →</span>
       </div>
     </a>
@@ -78,25 +76,26 @@ permalink: /
   </div>
 </section>
 <section class='portfolio-section about-section' id='about'>
-  <h2>About</h2>
+  <h2>Sobre mí</h2>
   <p>
-    I'm a Data Engineer interested in distributed systems, data infrastructure, and the architecture behind them. My
-    work revolves around designing data pipelines and systems that are reliable, maintainable, and capable of growing
-    with the problems they are meant to solve.
+    Soy Data Engineer y me interesan los sistemas distribuidos, las infraestructuras de datos y la arquitectura que hay
+    detrás. Mi trabajo consiste en diseñar flujos de datos y sistemas fiables, mantenibles y capaces de crecer con los
+    problemas que deben resolver.
   </p>
   <p>
-    I'm particularly interested in understanding what happens underneath the abstractions we work with every day: how
-    systems behave at scale, how data moves through them, and how architectural decisions shape the software we build.
+    Me interesa especialmente comprender qué ocurre bajo las abstracciones con las que trabajamos cada día: cómo se
+    comportan los sistemas a escala, cómo fluyen los datos y cómo las decisiones arquitectónicas dan forma al software
+    que construimos.
   </p>
   <p>
-    Outside of work, I like building things of my own, exploring Linux, reading, listening to music, and learning about
-    subjects that catch my curiosity. Some become projects. Others become something else.
+    Fuera del trabajo, me gusta crear mis propias cosas, explorar Linux, leer, escuchar música y aprender sobre temas
+    que despiertan mi curiosidad. Algunos se convierten en proyectos. Otros, en algo distinto.
   </p>
 </section>
 <section class='portfolio-section about-section' id='contact'>
-  <h2>Contact</h2>
+  <h2>Contacto</h2>
   <p>
-    Get in touch! · Spain ·
+    ¡Ponte en contacto conmigo! · España ·
     <a href='mailto:{{ site.email | escape }}'>{{ site.email | escape }}</a>
   </p>
   <form
@@ -106,14 +105,14 @@ permalink: /
     enctype='text/plain'
     target='_blank'
   >
-    <label for='contact-message'>Message</label>
+    <label for='contact-message'>Mensaje</label>
     <input
       id='contact-message'
-      name='Message'
+      name='Mensaje'
       type='text'
-      placeholder='Message'
+      placeholder='Mensaje'
       required
     />
-    <button class='button-primary' type='submit'>SEND</button>
+    <button class='button-primary' type='submit'>Enviar</button>
   </form>
 </section>

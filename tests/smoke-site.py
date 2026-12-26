@@ -34,6 +34,12 @@ for page in pages.values():
     assert page.has_header, "Shared header missing"
     assert {"/", "/blog/", "/imaginarium/"} <= page.hrefs, "Navigation missing"
 
+home = (root / "index.html").read_text(encoding="utf-8")
+assert "Data Engineer" in home and "Sobre mí" in home and "Contacto" in home
+assert "/images/rounded-logo.png" in home and "/images/logo.png" not in home
+assert "Portfolio · Data Engineering" not in home
+assert "Filtrar por etiqueta" in (root / "blog/index.html").read_text(encoding="utf-8") or not pages["blog"].cards
+assert "Página no encontrada" in (root / "404.html").read_text(encoding="utf-8")
 assert len(pages[""].cards) <= 3
 assert all("/blog/engineering/" in url for url, _ in pages[""].cards)
 assert all("/blog/engineering/" in url for url, _ in pages["blog"].cards)
