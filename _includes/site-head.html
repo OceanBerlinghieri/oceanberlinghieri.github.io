@@ -1,0 +1,13 @@
+<head>
+  <meta charset='utf-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+  {% seo %}
+  <link rel='icon' href='{{ '/favicon.ico' | relative_url }}'>
+  <link rel='stylesheet' href='{{ '/assets/main.css' | relative_url }}'>
+  <link rel='stylesheet' href='{{ '/assets/site.css' | relative_url }}'>
+  {% feed_meta %}
+  {% if jekyll.environment == 'production' and site.google_analytics %}
+    {% include google-analytics.html %}
+  {% endif %}
+  <script type='module' src='{{ '/assets/post-list.js' | relative_url }}'></script>
+</head>
