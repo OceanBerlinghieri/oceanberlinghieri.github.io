@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "format": "prettier --write --plugin=@shopify/prettier-plugin-liquid --parser liquid-html index.html '_layouts/*.html' '_includes/*.html' && prettier --write blog.md imaginarium.md notas_al_margen.md assets/site.css assets/post-list.js 'tests/*.js' package.json",
-    "format:check": "prettier --check --plugin=@shopify/prettier-plugin-liquid --parser liquid-html index.html '_layouts/*.html' '_includes/*.html' && prettier --check blog.md imaginarium.md notas_al_margen.md assets/site.css assets/post-list.js 'tests/*.js' package.json",
+    "format": "prettier --write --plugin=@shopify/prettier-plugin-liquid --parser liquid-html index.html 404.html '_layouts/*.html' '_includes/*.html' && prettier --write blog.md imaginarium.md notas_al_margen.md assets/site.css assets/post-list.js 'tests/*.js' package.json",
+    "format:check": "prettier --check --plugin=@shopify/prettier-plugin-liquid --parser liquid-html index.html 404.html '_layouts/*.html' '_includes/*.html' && prettier --check blog.md imaginarium.md notas_al_margen.md assets/site.css assets/post-list.js 'tests/*.js' package.json",
     "test": "node --test tests/*.test.js"
   },
   "devDependencies": {
