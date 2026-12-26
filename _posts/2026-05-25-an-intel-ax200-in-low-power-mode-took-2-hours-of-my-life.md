@@ -7,11 +7,7 @@ excerpt: AX200 enters in low power mode after suspend and does not return.
 date: 2026-05-25T08:34:55.367Z
 categories: engineering
 tags:
-  - omarchy
-  - arch
   - linux
-  - wifi
-  - intel
 ---
 This is a simple story — no technical knowledge required, just proofreading. The thing is, I spent two years on Windows due to easier gaming setup. Why did I return to Linux? Didn't need gaming setup anymore and, in one word, desperation. Two-minute boot times, unnecessary Microsoft apps, updates that feel like downgrades — I'd had enough (again). It may not be the best substitute for its default app installation, but I decided to install Omarchy.
 
