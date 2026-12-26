@@ -1,0 +1,35 @@
+{% assign card_post = include.post %}
+<a
+  class='content-card post-preview'
+  href='{{ card_post.url | relative_url }}'
+  data-post-card
+  data-tags='{{ card_post.tags | jsonify | escape }}'
+>
+  {% if card_post.cover %}
+    <div class='card-media'>
+      <img src='{{ card_post.cover | relative_url }}' alt='' loading='lazy' />
+    </div>
+  {% endif %}
+  <div class='card-body'>
+    <div class='card-meta'>
+      <span class='card-type'>
+        {%- if card_post.categories contains 'notas_al_margen' -%}
+          Nota
+        {%- else -%}
+          Artículo
+        {%- endif -%}
+      </span>
+      <time datetime='{{ card_post.date | date_to_xmlschema }}'>{{ card_post.date | date: '%d/%m/%Y' }}</time>
+    </div>
+    <h3>{{ card_post.title | escape }}</h3>
+    <p>{{ card_post.excerpt | strip_html | strip_newlines | escape }}</p>
+    {% if card_post.tags.size > 0 %}
+      <div class='post-tags' aria-label='Etiquetas'>
+        {% for tag in card_post.tags %}
+          <span>{{ tag | escape }}</span>
+        {% endfor %}
+      </div>
+    {% endif %}
+    <span class='post-link'>Leer publicación →</span>
+  </div>
+</a>

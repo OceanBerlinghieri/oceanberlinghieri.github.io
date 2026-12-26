@@ -54,3 +54,14 @@ plugins:
 #   - vendor/cache/
 #   - vendor/gems/
 #   - vendor/ruby/
+
+# Development tooling is not part of the published site.
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - gemfiles
+  - vendor
+  - node_modules
+  - package.json
+  - package-lock.json
+  - tests

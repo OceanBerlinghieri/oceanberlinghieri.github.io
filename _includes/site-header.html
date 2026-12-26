@@ -1,0 +1,40 @@
+{% assign current_section = page.section %}
+{% if page.categories contains 'engineering' %}
+  {% assign current_section = 'engineering' %}
+{% elsif page.categories contains 'imaginarium' or page.categories contains 'notas_al_margen' %}
+  {% assign current_section = 'imaginarium' %}
+{% endif %}
+<header class='portfolio-header'>
+  <div class='site-shell header-inner'>
+    <a class='brand' href='{{ '/' | relative_url }}'>
+      <img src='{{ '/images/rounded-logo.png' | relative_url }}' alt='' width='44' height='44'>
+      <span>
+        {{- site.title | escape -}}
+        <small>Data Engineer · Software &amp; systems</small></span
+      >
+    </a>
+    <nav class='portfolio-nav' aria-label='Navegación principal'>
+      <a
+        href='{{ '/' | relative_url }}'
+        {% if current_section == 'inicio' %}
+          aria-current='page'
+        {% endif %}
+        >Inicio</a
+      >
+      <a
+        href='{{ '/blog/' | relative_url }}'
+        {% if current_section == 'engineering' %}
+          aria-current='{% if page.url == '/blog/' %}page{% else %}location{% endif %}'
+        {% endif %}
+        >Ingeniería</a
+      >
+      <a
+        href='{{ '/imaginarium/' | relative_url }}'
+        {% if current_section == 'imaginarium' %}
+          aria-current='{% if page.url == '/imaginarium/' %}page{% else %}location{% endif %}'
+        {% endif %}
+        >Imaginarium</a
+      >
+    </nav>
+  </div>
+</header>
