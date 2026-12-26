@@ -1,0 +1,28 @@
+<div
+  data-post-list
+  {% if include.filter_tags %}
+    data-filter-tags
+  {% endif %}
+  data-page-size='9'
+>
+  {% if include.posts and include.posts != empty %}
+    {% if include.filter_tags %}
+      <div class='filterbar' data-filters aria-label='Filtrar artículos por etiqueta' hidden>
+        <span class='filter-label'>Filtrar por tag</span>
+      </div>
+    {% endif %}
+    <p class='listing-count' data-count aria-live='polite' hidden></p>
+    <div class='post-grid'>
+      {% for post in include.posts %}
+        {% include post-card.html post=post %}
+      {% endfor %}
+    </div>
+    <nav class='pagination' data-pagination aria-label='Paginación' hidden>
+      <button type='button' data-previous>← Anterior</button>
+      <span data-page-status></span>
+      <button type='button' data-next>Siguiente →</button>
+    </nav>
+  {% else %}
+    <p class='empty-state'>Todavía no hay publicaciones en esta sección.</p>
+  {% endif %}
+</div>

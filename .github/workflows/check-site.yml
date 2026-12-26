@@ -1,0 +1,39 @@
+name: Check site
+
+on:
+  pull_request:
+    branches: [develop]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm test
+      - run: bash tests/release.test.sh
+      - uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+      - name: Build development site
+        run: bundle exec jekyll build --destination "$RUNNER_TEMP/empty-site"
+      - name: Build against published content
+        run: |
+          # These are disposable build fixtures, never committed to develop.
+          for path in _posts assets/images/posts; do
+            if git cat-file -e "origin/main:$path"; then
+              git archive origin/main "$path" | tar -xf -
+            fi
+          done
+          bundle exec jekyll build --destination "$RUNNER_TEMP/site"
+          python3 tests/smoke-site.py "$RUNNER_TEMP/site"

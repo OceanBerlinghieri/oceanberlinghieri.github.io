@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang='{{ site.lang | default: 'es' }}'>
+  {% include site-head.html %}
+  <body class='portfolio-site'>
+    {% include site-header.html %}
+    <main class='site-shell{% if page.layout == 'post' %} reading-layout{% endif %}' id='content'>
+      {{ content }}
+    </main>
+    {% include site-footer.html %}
+  </body>
+</html>

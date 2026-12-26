@@ -9,6 +9,11 @@ on:
       version:
         description: Version to set (e.g. "v1.2.3")
         required: true
+        type: string
+
+concurrency:
+  group: release-main
+  cancel-in-progress: false
 
 jobs:
   release:
@@ -33,37 +38,20 @@ jobs:
           git config user.name "oberlinghieri-release-bot"
           git config user.email "oberlinghieri-release-bot@users.noreply.github.com"
 
-      - name: Fetch develop
-        run: git fetch origin develop
+      - name: Fetch develop and existing tags
+        run: git fetch --tags origin refs/heads/develop:refs/remotes/origin/develop
 
-      - name: Merge develop into main preserving renames and deletions
+      - name: Prepare release preserving published CMS content
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
         run: |
-          git merge --allow-unrelated-histories origin/develop --no-edit
+          # The checkout is main; use the tested script from the release source.
+          git show origin/develop:.github/scripts/prepare-release.sh > "$RUNNER_TEMP/prepare-release.sh"
+          bash "$RUNNER_TEMP/prepare-release.sh" "$RELEASE_VERSION" origin/develop
 
-      - name: Keep blog posts alive while propagating real deletions from develop
+      - name: Push main and release tag atomically
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
         run: |
-          deleted_posts=$(git diff --name-status --diff-filter=D -- _posts | awk '{print $2}' || true)
-          if [ -n "$deleted_posts" ]; then
-            echo "$deleted_posts" | while IFS= read -r path; do
-              if [ -n "$path" ]; then
-                echo "Restoring post that should remain on main: $path"
-                git checkout HEAD -- "$path"
-              fi
-            done
-          fi
-          git add -A
-          echo "Final staged changes:"
-          git diff --cached --name-status
-
-      - name: Commit merge and tag release
-        run: |
-          if ! git diff --cached --quiet; then
-            git commit --allow-empty -m "Bump ${{ github.event.inputs.version }}"
-            git tag -a "${{ github.event.inputs.version }}" -m "Release ${{ github.event.inputs.version }}"
-          else
-            echo "No changes to commit — develop may already be in sync with main"
-            exit 1
-          fi
-
-      - name: Push main and tags
-        run: git push origin main --tags
+          # No force push. Concurrent Decap commits or duplicate tags reject both refs.
+          git push --atomic origin HEAD:refs/heads/main "refs/tags/$RELEASE_VERSION:refs/tags/$RELEASE_VERSION"
