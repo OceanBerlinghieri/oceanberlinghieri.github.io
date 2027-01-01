@@ -14,6 +14,8 @@ tags:
   - databricks
   - seguridad
 ---
+![Portada](/assets/images/posts/gestión-de-secretos-en-databricks-y-key-vault-con-terraform.png "Gestión de secretos en Databricks y Key Vault con Terraform")
+
 # Contexto
 
 La migración a Databricks Premium en uno de los proyectos en los que trabajo planteó la necesidad de revisar cómo se gestionaban la infraestructura y los accesos. Hasta entonces, buena parte de la configuración se realizaba manualmente.
@@ -58,15 +60,11 @@ flowchart LR
 
 # Consecuencias
 
-- Las credenciales dejan de aparecer en claro en los notebooks; el código las referencia cuando las necesita.
-
-- Las altas y bajas de usuarios en Databricks pueden gestionarse mediante pertenencia a grupos, reduciendo la configuración individual.
-
-- Infraestructura y permisos quedan descritos de manera reproducible y se pueden revisar como cambios de código.
-
-- La ejecución de ETL definidas mediante jobs mejora la trazabilidad, la reproducibilidad, la configuración y la monitorización.
-
-- Hay más recursos y configuraciones que mantener, aunque el proceso habitual de asignación de accesos permanece relativamente sencillo.
+* Las credenciales dejan de aparecer en claro en los notebooks; el código las referencia cuando las necesita.
+* Las altas y bajas de usuarios en Databricks pueden gestionarse mediante pertenencia a grupos, reduciendo la configuración individual.
+* Infraestructura y permisos quedan descritos de manera reproducible y se pueden revisar como cambios de código.
+* La ejecución de ETL definidas mediante jobs mejora la trazabilidad, la reproducibilidad, la configuración y la monitorización.
+* Hay más recursos y configuraciones que mantener, aunque el proceso habitual de asignación de accesos permanece relativamente sencillo.
 
 # Reflexión
 
@@ -74,10 +72,7 @@ Para mí, lo más importante de esta arquitectura es que permite controlar dos c
 
 # Referencias
 
-- [Microsoft Learn: workspace secret scopes y Azure Key Vault](https://learn.microsoft.com/en-us/azure/databricks/security/secrets/workspace-secret-scopes)
-
-- [Microsoft Learn: listas de control de acceso de Azure Databricks](https://learn.microsoft.com/azure/databricks/security/auth/access-control/)
-
-- [Microsoft Learn: permisos sobre recursos de cómputo](https://learn.microsoft.com/en-us/azure/databricks/security/auth-authz/access-control/cluster-acl)
-
-- [Microsoft Learn: identidades y permisos de ejecución de jobs](https://learn.microsoft.com/en-us/azure/databricks/jobs/privileges)
+* [Microsoft Learn: workspace secret scopes y Azure Key Vault](https://learn.microsoft.com/en-us/azure/databricks/security/secrets/workspace-secret-scopes)
+* [Microsoft Learn: listas de control de acceso de Azure Databricks](https://learn.microsoft.com/azure/databricks/security/auth/access-control/)
+* [Microsoft Learn: permisos sobre recursos de cómputo](https://learn.microsoft.com/en-us/azure/databricks/security/auth-authz/access-control/cluster-acl)
+* [Microsoft Learn: identidades y permisos de ejecución de jobs](https://learn.microsoft.com/en-us/azure/databricks/jobs/privileges)
