@@ -47,6 +47,8 @@ assert all("/blog/notas_al_margen/" in url for url, _ in pages["notas_al_margen"
 assert "/notas_al_margen/" in pages["imaginarium"].hrefs
 assert (root / "assets/site.css").is_file()
 assert (root / "assets/post-list.js").is_file()
+assert (root / "assets/mermaid.js").is_file()
+assert "/assets/mermaid.js" not in home, "Mermaid should load only on posts"
 assert (root / "admin/index.html").is_file()
 assert not (root / "tests").exists()
 assert not (root / "node_modules").exists()
@@ -60,3 +62,9 @@ for url, _ in pages["blog"].cards + pages["notas_al_margen"].cards:
         path = root / unquote(url).lstrip("/")
         assert path.is_file() or (path / "index.html").is_file() or path.with_suffix(".html").is_file(), url
 print("Jekyll pages, category separation, links and published content checks passed.")
+
+# The published Jekyll article must preserve Mermaid fences for the client renderer.
+for path in root.glob("blog/**/*.html"):
+    html = path.read_text(encoding="utf-8")
+    if 'language-mermaid' in html:
+        assert "/assets/mermaid.js" in html, f"Mermaid renderer missing from {path}"
