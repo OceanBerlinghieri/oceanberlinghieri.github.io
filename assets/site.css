@@ -104,6 +104,35 @@ main.reading-layout {
 .portfolio-site .post-content pre {
   overflow-x: auto;
 }
+.portfolio-site .post-content .mermaid-diagram {
+  max-width: 100%;
+  margin: 24px 0;
+}
+.portfolio-site .post-content .mermaid-viewport {
+  overflow-x: auto;
+  padding: 12px 0;
+}
+.portfolio-site .post-content .mermaid-zoom {
+  display: block;
+  margin-left: auto;
+  padding: 6px 12px;
+  color: var(--accent-bright);
+  background: var(--surface-panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.portfolio-site .post-content .mermaid-diagram svg {
+  display: block;
+  margin-inline: auto;
+}
+.portfolio-site .post-content .mermaid-viewport:focus-visible,
+.portfolio-site .post-content .mermaid-zoom:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 3px;
+}
 .portfolio-site .post-content {
   overflow-wrap: anywhere;
 }

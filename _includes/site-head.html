@@ -10,4 +10,7 @@
     {% include google-analytics.html %}
   {% endif %}
   <script type='module' src='{{ '/assets/post-list.js' | relative_url }}'></script>
+  {% if page.layout == 'post' %}
+    <script type='module' src='{{ '/assets/mermaid.js' | relative_url }}'></script>
+  {% endif %}
 </head>

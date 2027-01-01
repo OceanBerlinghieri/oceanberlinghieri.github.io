@@ -95,3 +95,12 @@ This project uses Decap CMS to manage content through a Git-based workflow. The 
 
 ## OAuth
 Authentication for the CMS is handled via a simple JavaScript OAuth server hosted on Vercel. The OAuth flow is implemented in a lightweight API app at https://github.com/OceanBerlinghieri/decap-oauth-server, and the Vercel deployment provides secure GitHub OAuth login for Netlify CMS access. This separates authentication from the static site and keeps the CMS workflow secure, easy to maintain and decoupled from Netlify identity.
+
+## Mermaid diagrams in posts
+
+Use a fenced Markdown block with the `mermaid` language in Decap or in a post. The site renders it to SVG in the article using a version-pinned Mermaid module, downloaded only if the page contains a diagram. Diagrams fit the article by default; readers can toggle their original size and scroll horizontally to inspect details. When Mermaid cannot load or render a diagram, the original code remains visible. This applies to the published Jekyll site, not the Decap editor preview.
+
+```mermaid
+flowchart LR
+    A[Source] --> B[Lakehouse]
+```
